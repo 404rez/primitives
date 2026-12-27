@@ -317,6 +317,18 @@ describe('given a single Accordion', () => {
           });
         });
 
+        it.each([
+          { key: 'ArrowLeft', altKey: true },
+          { key: 'ArrowRight', metaKey: true },
+          { key: 'End', ctrlKey: true },
+          { key: 'Home', shiftKey: true },
+        ])('should leave modified navigation keys to the browser: %o', (shortcut) => {
+          const trigger = rendered.getByText('Trigger Two');
+          trigger.focus();
+          expect(fireEvent.keyDown(trigger, shortcut)).toBe(true);
+          expect(trigger).toHaveFocus();
+        });
+
         describe('on `ArrowRight`', () => {
           it('should move focus to the next trigger', () => {
             fireEvent.keyDown(document.activeElement!, { key: 'ArrowRight' });

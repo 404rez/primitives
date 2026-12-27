@@ -449,6 +449,10 @@ export const OutsideViewport = () => (
 export const Horizontal = () => (
   <>
     <h1>Horizontal Orientation</h1>
+    <p>
+      Use Left and Right to move between triggers. Browser shortcuts such as Alt+Left should still
+      work while a trigger has focus.
+    </p>
     <Accordion.Root type="single" className={styles.root} orientation="horizontal">
       <Accordion.Item className={styles.item} value="one">
         <Accordion.Header className={styles.header}>
